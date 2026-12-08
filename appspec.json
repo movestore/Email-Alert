@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.3",
   "settings": [
 	{
       "id": "emailtext",
@@ -8,6 +8,40 @@
       "defaultValue": "",
       "type": "STRING"
     },
+    {"id": "groupbyTrk",
+    "name": "Use track id to group results",
+    "description": "For each track id a centroid location will be calculated. If data should be grouped by another variable specify below, and unselect this option.",
+    "defaultValue": true,
+    "type": "CHECKBOX"},
+	{
+      "id": "attr",
+      "name": "Attributes of input data to be added",
+      "description": "Enter a comma-separated list animal or track attributes from the input dataset to include in the table.  If the option 'Use track id to group results' is unselected the first variable listed will be used to group the results. See available variable names under Animal Attributes and Track Attributes in the output Overview of the preceding app in the workflow. It is not possible to add timestamp variables.",
+      "defaultValue": "",
+      "type": "STRING"
+    },
+	{
+	  "id": "csvcentroids",
+    "name": "Create csv with centroid locations",
+    "description": "Create table with the centroid locations and the named attributes. If checked, the csv will also be attached to the email sent out.",
+    "defaultValue": true,
+    "type": "CHECKBOX"
+	},
+	{
+	  "id": "csvall",
+    "name": "Create csv with all locations that comply the condition",
+    "description": "Create table with all locations that comply the condition and the named attributes. If checked, the csv will also be attached to the email sent out.",
+    "defaultValue": true,
+    "type": "CHECKBOX"
+	},
+	{"id": "plotl",
+    "name": "Create interactive plot as html file with the locations",
+    "description": "Create an interactive plot containing all locations complying the condition set above, the centroid locations and the first&last location. By clicking each point, a pop-up with all attributes will be shown. If checked, the html file will also be attached to the email sent out.",
+    "defaultValue": true,
+    "type": "CHECKBOX"}
+  ],
+  "alert": {
+    "conditions": [
 	{
       "id": "variab",
       "name": "Location alert property",
@@ -70,39 +104,9 @@
       "description": "Type the number of last days to be checked. If condition is met for all locations on those days, an email alert will be sent out. If left empty, the alert will be sent out if the condition is met at least once in the dataset.",
       "defaultValue": null,
       "type": "STRING"
-	},
-    {"id": "groupbyTrk",
-    "name": "Use track id to group results",
-    "description": "For each track id a centroid location will be calculated. If data should be grouped by another variable specify below, and unselect this option.",
-    "defaultValue": true,
-    "type": "CHECKBOX"},
-	{
-      "id": "attr",
-      "name": "Attributes of input data to be added",
-      "description": "Enter a comma-separated list animal or track attributes from the input dataset to include in the table.  If the option 'Use track id to group results' is unselected the first variable listed will be used to group the results. See available variable names under Animal Attributes and Track Attributes in the output Overview of the preceding app in the workflow. It is not possible to add timestamp variables.",
-      "defaultValue": "",
-      "type": "STRING"
-    },
-	{
-	  "id": "csvcentroids",
-    "name": "Create csv with centroid locations",
-    "description": "Create table with the centroid locations and the named attributes. If checked, the csv will also be attached to the email sent out.",
-    "defaultValue": true,
-    "type": "CHECKBOX"
-	},
-	{
-	  "id": "csvall",
-    "name": "Create csv with all locations that comply the condition",
-    "description": "Create table with all locations that comply the condition and the named attributes. If checked, the csv will also be attached to the email sent out.",
-    "defaultValue": true,
-    "type": "CHECKBOX"
-	},
-	{"id": "plotl",
-    "name": "Create interactive plot as html file with the locations",
-    "description": "Create an interactive plot containing all locations complying the condition set above, the centroid locations and the first&last location. By clicking each point, a pop-up with all attributes will be shown. If checked, the html file will also be attached to the email sent out.",
-    "defaultValue": true,
-    "type": "CHECKBOX"}
-  ],
+	}
+    ]
+  },
   "dependencies": {
     "R": [
       {

@@ -243,10 +243,12 @@ rFunction = function(data, variab=NULL, timerange=NULL, rel=NULL, valu=NULL, tim
         
         dir.create(targetDirFiles <- tempdir(), showWarnings = FALSE)
         
-        writeLines(c(emailtext,paste("Your following Alert Condition is fullfilled:",variab,rel,valu,"(for", nloc, "locations of", nani, "tracks)."),"Attached are the table of the all locations that comply with the condition, the centroid locations and an interactive map. If any of these files are larger than 15MB, they can not be attached. Use the link below to access them directly from the Workflow in MoveApps.", "First 10 rows of the table of centroids are displayed here:"), file.path(targetDirFiles,"email_alert_text.txt"))
-        
-        write_tsv(tb_mail,  file.path(targetDirFiles,"email_alert_text.txt"), col_names=T, append = TRUE)
-        file.copy(file.path(targetDirFiles, "email_alert_text.txt"), appArtifactPath("email_alert_text.txt"), overwrite=TRUE)
+        # MoveApps mails this text to the alert recipients; it adds the attachments and the link itself
+        alert_text <- c(emailtext,
+                        paste("Your following Alert Condition is fullfilled:",variab,rel,valu,"(for", nloc, "locations of", nani, "tracks)."),
+                        "First 10 rows of the table of centroids are displayed here:",
+                        format_tsv(tb_mail))
+        moveapps::alert(paste(alert_text, collapse = "\n"))
         
         if(plotl){
         ### the plot should represent
@@ -328,7 +330,7 @@ rFunction = function(data, variab=NULL, timerange=NULL, rel=NULL, valu=NULL, tim
         logger.info(paste("Your required alert property:",variab,rel,valu,"is fulfilled by",nloc,"locations of",nani,"animals. An Email Alert and artefacts will be generated. The full data set will be passed on as output."))
         
         
-      }else{logger.info("Your data do not fulfill the required property. No alert artefact is written.")}
+      }else{logger.info("Your data do not fulfill the required property. No alert is raised.")}
       
     }else{logger.warn("Your selected variable(s) is/are not available in the data set. Please also check your spelling (Cargo Agent of previous App). Go back and reconfigure the App.")}
     

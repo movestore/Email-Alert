@@ -7,10 +7,10 @@ Github repository: *github.com/movestore/Email-Alert*
 Sends out an email when condition for alert is met, based on a user-defined threshold value of a variable in the dataset. The email is only sent out if the App is run in a scheduled Workflow. 
 
 ## Documentation
-This App checks whether a user-defined relation is fulfilled in the input dataset, e.g., locations with a ground.speed above 20 m/s, or records that have been assigned to a behavioral grouping, such as a predation cluster, in a previous App in the Workflow. When the condition is met, an email will be sent out which will include a summary of the results. Two csv (table of centroids & all locations that comply with the condition) and html (interactive map with the locations) files can be optionally attached to the email. The email is only sent out if the App is run in a scheduled Workflow. If any of the files (csv/html) are larger than 15MB, they can not be attached to the email. In the email a link is provided to directly access the Workflow instance.
+This App checks whether a user-defined relation is fulfilled in the input dataset, e.g., locations with a ground.speed above 20 m/s, or records that have been assigned to a behavioral grouping, such as a predation cluster, in a previous App in the Workflow. When the condition is met, an email will be sent out which will include a summary of the results. Two csv (table of centroids & all locations that comply with the condition) and html (interactive map with the locations) files can be optionally attached to the email. The email is only sent out if the App is run in a scheduled Workflow. It goes to the owner of the Workflow and to the further recipients set in its schedule. In the schedule the owner also chooses which outputs are attached; if they are together larger than 15MB, none are attached. Only the owner's email contains a link to the Workflow instance.
 
 The default behaviour is that the email is sent out if the defined condition is fulfilled at least by one event record. With the setting `Should condition be met in all locations in the last X days?` the email will be sent out only if all locations included in the last X days fulfill the condition. The last location present in the track is considered the last day from which to count backwards. 
-The email sent out includes the user-provided email text, followed by the information of the threshold settings and the 10 first rows of the table with the centroid locations for each group (default is track id), first and last timestamp, and all the attributes selected by the user. The text contained in the email, the table and interactive plot will also be available as artefacts in the App.
+The email sent out includes the user-provided email text, followed by the information of the threshold settings and the 10 first rows of the table with the centroid locations for each group (default is track id), first and last timestamp, and all the attributes selected by the user. The table and interactive plot will also be available as artefacts in the App.
 
 Examples:
 * To return individual records from the original dataset, list 'event.id' or another attribute unique to each event. In this case, the timestamps and central location coordinates will be the same as those of each individual event. 
@@ -32,8 +32,6 @@ This App was developed for any taxonomic group.
 `move2::move2_loc`
 
 ### Artefacts
-`email_alert_text.txt`: file with alert text that will be included in the Email message of schedules Workflow Instance runs.
-
 `centroid_locations.csv`: csv file containing the centroid locations per group. It has fixed columns ("first_timestamp", "last_timestamp","lon_centroid","lat_centroid", "first_lon", "first_lat", "last_lon", "last_lat") and variable columns. The first column will always correspond to the attribute used for grouping the locations. The other attributes named by the user will also be included with the prefix "median_" or "mode_". 
 
 `all_locations.csv`: csv file containing all locations that comply with the condition. It has fixed columns ("timestamp", "location_long","location_lat") and variable columns. The first column will always correspond to the attribute used for grouping the locations. It also includes all the variables included in the setting 'Attributes of input data to be added'. 
@@ -42,6 +40,8 @@ This App was developed for any taxonomic group.
 
 
 ### Settings
+`variab`, `rel`, `valu`, `time` and `timerange` are alert conditions: set them in the schedule of the Workflow under "Alert conditions" or in the App's menu under "Alert Conditions". A change takes effect at the next run and keeps the results.
+
 **Custom e-mail text (`emailtext`):** Text that will appear at the head of the notification e-mail that will be sent out if the condition is met.
 
 **Location alert property (`variab`):** This is an (event or track) attribute of the input dataset according to which the data will be filtered. Spelling and case must match exactly.
@@ -74,9 +74,9 @@ This App was developed for any taxonomic group.
 The input data remains unchanged.
 
 ### Most common errors
-**No email received**: Cause 1: the condition has not been met. Cause 2: the Workflow is not scheduled. Schedule the Workflow instance to receive an email when the condition is met.
+**No email received**: Cause 1: the condition has not been met. Cause 2: the Workflow is not scheduled. Schedule the Workflow instance to receive an email when the condition is met. Cause 3: the alert email is switched off in the schedule.
 
-**No attachments or missing attachments in the email**: If the csv or html files are larger then 15MB they cannot be attached. Find them in the App or outputs of the Workflow.
+**No attachments or missing attachments in the email**: If the attached files are together larger than 15MB, none are attached. The owner can also exclude outputs in the schedule. Find them in the App or outputs of the Workflow.
 
 ### Null or error handling:
 **Setting `variab`:** If there is no individual variable with the name given here, an error will be returned. If the spelling does not match exactly, and error will be returned. Review available variables in the output Overview of the preceding App in the workflow
