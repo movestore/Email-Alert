@@ -4,7 +4,8 @@
 dotenv::load_dot_env()
 
 # This loads and installs the MoveApps R SDK
-remotes::install_github("movestore/moveapps-sdk-r-package")
+# Draft only: SDK branch with alert(); replaced by the release v1.4.0 before merge.
+remotes::install_github("movestore/moveapps-sdk-r-package", ref = "feature/1341-alert")
 moveapps::logger.init()
 moveapps::clearRecentOutput()
 
@@ -16,3 +17,10 @@ source("RFunction.R")
 
 # Lets simulate running your app on MoveApps
 moveapps::runMoveAppsApp()
+
+# To run your app with other settings than in `app-configuration.json`, e.g. with personal
+# credentials from `personal.env` (ignored by git), replace the line above by:
+# dotenv::load_dot_env(file = "personal.env")
+# args <- moveapps::configuration()
+# args[["password"]] <- Sys.getenv("MOVEBANK_PASSWORD")
+# moveapps::runMoveAppsApp(args)

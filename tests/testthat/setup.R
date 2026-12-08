@@ -1,9 +1,8 @@
-source(file.path("..", "..", "src", "common", "logger.R"))
-source(file.path("..", "..", "src", "common", "runtime_configuration.R"))
-source(file.path("..", "..", "src", "io", "app_files.R"))
-source(file.path("..", "..", "src", "io", "io_handler.R"))
 Sys.setenv("USER_APP_FILE_HOME_DIR" = "../../data/auxiliary/user-files")
+# Draft only: SDK branch with alert(); replaced by the release v1.4.0 before merge.
+remotes::install_github("movestore/moveapps-sdk-r-package", ref = "feature/1341-alert")
+moveapps::logger.init()
 
-clearRecentOutput()
+moveapps::clearRecentOutput()
 # the system under test (sut)
 source(file.path("..", "..", "./RFunction.R"))
